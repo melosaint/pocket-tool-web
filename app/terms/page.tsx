@@ -34,7 +34,7 @@ export default function TermsPage() {
             <p>To the extent permitted by law, Pocket Tool&apos;s maintainers are not liable for indirect or consequential loss, lost data, service interruptions, third-party outages, moderation actions or misuse of the service. Nothing in these terms excludes liability that cannot legally be excluded.</p>
 
             <h2>7. Changes and contact</h2>
-            <p>These terms may be updated when the service or applicable requirements change. Continued use after an update means the revised terms apply. Questions can be sent through the <a href="https://discord.gg/Y67yNmsPuf" target="_blank" rel="noreferrer">support server</a> or to <strong>@melotheunbound</strong> on Discord.</p>
+            <p>These terms may be updated when the service or applicable requirements change. Continued use after an update means the revised terms apply. Questions can be sent through the <a href="https://discord.gg/Y67yNmsPuf" target="_blank" rel="noreferrer">support server</a> or to <strong>@melosaint</strong> on Discord.</p>
           </article>
         </div>
       </main>

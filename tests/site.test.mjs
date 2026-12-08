@@ -54,7 +54,7 @@ test("keeps public command examples and installation guidance accurate", async (
   assert.match(home, /<span>\/user<\/span>/);
   assert.match(docs, /installed to your Discord account as a user app/);
   assert.doesNotMatch(`${docs}\n${reference}`, /ephemeral: false|EnglishUS|PortugueseBR/);
-  assert.match(commands, /melotheunbound\/pocket-tool/);
+  assert.match(commands, /melosaint\/pocket-tool/);
   assert.match(commands, /unstable_cache/);
   assert.match(commands, /revalidate:\s*86_400/);
   assert.match(commands, /fallbackCommands/);

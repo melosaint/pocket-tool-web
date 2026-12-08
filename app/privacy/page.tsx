@@ -37,7 +37,7 @@ export default function PrivacyPage() {
             <p>Pocket Tool is not intended for anyone under the minimum age required to use Discord in their country.</p>
 
             <h2>8. Changes and contact</h2>
-            <p>This policy may be updated when the service or applicable requirements change. The date above indicates the latest version. Privacy questions and data requests can be sent through the <a href="https://discord.gg/Y67yNmsPuf" target="_blank" rel="noreferrer">support server</a> or directly to <strong>@melotheunbound</strong> on Discord. For information about browser storage, see the <Link href="/cookies">Cookie Notice</Link>.</p>
+            <p>This policy may be updated when the service or applicable requirements change. The date above indicates the latest version. Privacy questions and data requests can be sent through the <a href="https://discord.gg/Y67yNmsPuf" target="_blank" rel="noreferrer">support server</a> or directly to <strong>@melosaint</strong> on Discord. For information about browser storage, see the <Link href="/cookies">Cookie Notice</Link>.</p>
           </article>
         </div>
       </main>

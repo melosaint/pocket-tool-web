@@ -8,7 +8,7 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { discordInstallUrl } from "./lib/discord";
 
-const REPO = "melotheunbound/pocket-tool";
+const REPO = "melosaint/pocket-tool";
 
 async function getStarCount(): Promise<number | null> {
   try {

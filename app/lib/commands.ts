@@ -13,7 +13,7 @@ type GitHubTree = {
   tree?: Array<{ path?: string; type?: string }>;
 };
 
-const repository = "melotheunbound/pocket-tool";
+const repository = "melosaint/pocket-tool";
 const branch = "main";
 const commandRoot = "src/bot/commands/";
 

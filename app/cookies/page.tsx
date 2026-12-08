@@ -31,7 +31,7 @@ export default function CookiePage() {
             <p>You can inspect, block or delete cookies and local storage through your browser settings. Blocking essential security or access cookies may prevent the website from loading or signing you in. Clearing local storage resets the theme to its default.</p>
 
             <h2>6. More information</h2>
-            <p>For information about personal data and your rights, read the <Link href="/privacy">Privacy Policy</Link>. Questions can be sent through the <a href="https://discord.gg/Y67yNmsPuf" target="_blank" rel="noreferrer">support server</a> or to <strong>@melotheunbound</strong> on Discord.</p>
+            <p>For information about personal data and your rights, read the <Link href="/privacy">Privacy Policy</Link>. Questions can be sent through the <a href="https://discord.gg/Y67yNmsPuf" target="_blank" rel="noreferrer">support server</a> or to <strong>@melosaint</strong> on Discord.</p>
           </article>
         </div>
       </main>

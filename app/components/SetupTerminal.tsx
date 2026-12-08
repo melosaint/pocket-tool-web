@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const LINES = [
-  "git clone https://github.com/melotheunbound/pocket-tool",
+  "git clone https://github.com/melosaint/pocket-tool",
   "cd pocket-tool",
   "bun install",
   "cp .env.example .env",
