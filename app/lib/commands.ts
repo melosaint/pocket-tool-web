@@ -18,9 +18,9 @@ const branch = "main";
 const commandRoot = "src/bot/commands/";
 
 export const fallbackCommands: Command[] = [
-  { name: "/avatar", description: "View a user's avatar", syntax: "/avatar user: @member scope: Global", category: "Lookups", context: "Slash Command" },
-  { name: "/banner", description: "View a user's banner", syntax: "/banner user: @member", category: "Lookups", context: "Slash Command" },
-  { name: "/debug", description: "View stats and information about me!", syntax: "/debug", category: "Essentials", context: "Slash Command" },
+  { name: "/8ball", description: "Ask the magic 8-ball a question", syntax: "/8ball", category: "Essentials", context: "Slash Command" },
+  { name: "/credits", description: "View the people who have contributed to Pocket Tool", syntax: "/credits", category: "Essentials", context: "Slash Command" },
+  { name: "/debug", description: "View stats about Pocket Tool", syntax: "/debug", category: "Essentials", context: "Slash Command" },
   { name: "/gif", description: "Turn an image into a GIF", syntax: "/gif image: attachment", category: "Create & Media", context: "Slash Command" },
   { name: "/help", description: "View and search through all available commands", syntax: "/help", category: "Essentials", context: "Slash Command" },
   { name: "/invite", description: "View information about an invite", syntax: "/invite link: discord.gg/…", category: "Lookups", context: "Slash Command" },
@@ -30,18 +30,18 @@ export const fallbackCommands: Command[] = [
   { name: "/timezone", description: "View the current time for a specific timezone", syntax: "/timezone zone: America/New_York", category: "Language & Time", context: "Slash Command" },
   { name: "/translate", description: "Translates the given text into almost any language", syntax: "/translate text: … from: Detect Automatically to: Use My Locale", category: "Language & Time", context: "Slash Command" },
   { name: "/tts", description: "Converts text to speech", syntax: "/tts text: … voice: Neutral language: English", category: "Create & Media", context: "Slash Command" },
-  { name: "/tweet", description: "Display a tweet preview", syntax: "/tweet url: … language: Use My Locale", category: "Language & Time", context: "Slash Command" },
   { name: "/user", description: "View information about a user or yourself", syntax: "/user user: @member scope: Guild", category: "Lookups", context: "Slash Command" },
   { name: "OCR", description: "Extract text from an image", syntax: "Message menu -> Apps -> OCR", category: "Create & Media", context: "Message Context Command" },
   { name: "Quote This Message", description: "Create a quote card from a message", syntax: "Message menu -> Apps -> Quote This Message", category: "Create & Media", context: "Message Context Command" },
   { name: "Speech to Text", description: "Transcribe audio attached to a message", syntax: "Message menu -> Apps -> Speech to Text", category: "Create & Media", context: "Message Context Command" },
   { name: "Text to Speech", description: "Convert text into a native Discord voice message", syntax: "Message menu -> Apps -> Text to Speech", category: "Create & Media", context: "Message Context Command" },
+  { name: "Turn Into GIF", description: "Turn a message attachment into a GIF", syntax: "Message menu -> Apps -> Turn Into GIF", category: "Create & Media", context: "Message Context Command" },
   { name: "Translate This Message", description: "Translate an existing message without copying it into a slash command", syntax: "Message menu -> Apps -> Translate This Message", category: "Language & Time", context: "Message Context Command" },
   { name: "View User Profile", description: "Open the same profile lookup from a user context menu", syntax: "User menu -> Apps -> View User Profile", category: "Lookups", context: "User Context Command" },
 ];
 
-function readString(source: string, property: "name" | "description") {
-  const match = source.match(new RegExp(`\\b${property}:\\s*(["'])(.*?)\\1`));
+function readLocalizedString(source: string, property: "name" | "description") {
+  const match = source.match(new RegExp(`\\b${property}:\\s*\\{\\s*global:\\s*(["'])((?:\\\\.|[^\\\\])*?)\\1`));
   if (!match?.[2]) return null;
 
   return match[2]
@@ -59,7 +59,7 @@ function fallbackFor(name: string) {
 function commandFromSource(path: string, source: string): Command | null {
   if (source.includes("guilds:")) return null;
 
-  const sourceName = readString(source, "name");
+  const sourceName = readLocalizedString(source, "name");
   if (!sourceName) return null;
 
   const chatInput = path.includes("/chatInput/");
@@ -70,7 +70,7 @@ function commandFromSource(path: string, source: string): Command | null {
 
   return {
     name,
-    description: readString(source, "description") ?? previous?.description ?? "Available from the Discord context menu.",
+    description: readLocalizedString(source, "description") ?? previous?.description ?? "Available from the Discord context menu.",
     syntax: previous?.syntax ?? (chatInput ? name : `${userContext ? "User" : "Message"} menu -> Apps -> ${name}`),
     category: previous?.category ?? (chatInput ? "Other" : "Context Commands"),
     context,
@@ -118,7 +118,7 @@ const getCachedCommands = unstable_cache(
       return fallbackCommands;
     }
   },
-  ["pocket-tool-command-reference-v1"],
+  ["pocket-tool-command-reference-v3"],
   { revalidate: 86_400 },
 );
 
