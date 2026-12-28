@@ -98,16 +98,19 @@ export default async function DocsPage() {
 
               <h3 className="docs-subheading">Environment variables</h3>
               <div className="env-table" role="table" aria-label="Pocket Tool environment variables">
-                <div role="row"><code>token</code><span>Discord app token</span><b>Required</b></div>
-                <div role="row"><code>dev_ids</code><span>Developer user IDs</span><em>Optional</em></div>
-                <div role="row"><code>register_commands</code><span>Register commands on startup</span><em>Optional</em></div>
-                <div role="row"><code>supabase_*</code><span>Supabase connection credentials</span><em>Feature dependent</em></div>
-                <div role="row"><code>redis_*</code><span>Redis connection credentials</span><em>Feature dependent</em></div>
+                <div role="row"><code>token</code><span>Discord bot token</span><b>Required</b></div>
+                <div role="row"><code>dev_ids</code><span>JSON array of developer Discord user IDs</span><b>Required</b></div>
+                <div role="row"><code>register_commands</code><span>Set to true or false to register slash commands on startup</span><b>Required</b></div>
+                <div role="row"><code>shard_count</code><span>Optional total shard count; Discord can determine it automatically</span><em>Optional</em></div>
+                <div role="row"><code>shards_per_worker</code><span>Maximum shards per worker process</span><em>Optional (default: 4)</em></div>
+                <div role="row"><code>redis_username</code><span>Redis connection username</span><b>Required</b></div>
+                <div role="row"><code>redis_password</code><span>Redis connection password</span><b>Required</b></div>
+                <div role="row"><code>redis_host</code><span>Redis server host</span><b>Required</b></div>
+                <div role="row"><code>redis_port</code><span>Redis server port</span><b>Required</b></div>
                 <div role="row"><code>eleven_labs_api_key</code><span>Enables Text to Speech and Speech to Text</span><em>Feature dependent</em></div>
-                <div role="row"><code>tolgchu_twitter_api_key</code><span>Enables tweet previews</span><em>Feature dependent</em></div>
-                <div role="row"><code>azure_api_key</code><span>Enables translation related systems</span><em>Feature dependent</em></div>
-                <div role="row"><code>ocr_api_key</code><span>Enables the OCR command</span><em>Feature dependent</em></div>
-                <div role="row"><code>lastfm_api_key and spotify_*</code><span>Enables the lastfm command</span><em>Feature dependent</em></div>
+                <div role="row"><code>ocr_api_key</code><span>Enables OCR for image attachments</span><em>Feature dependent</em></div>
+                <div role="row"><code>supabase_url</code><span>Present in the sample environment file, but not currently read by the bot</span><em>Unused</em></div>
+                <div role="row"><code>supabase_api_key</code><span>Present in the sample environment file, but not currently read by the bot</span><em>Unused</em></div>
               </div>
             </section>
 

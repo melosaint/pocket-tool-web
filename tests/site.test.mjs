@@ -61,6 +61,30 @@ test("keeps public command examples and installation guidance accurate", async (
   assert.match(docs, /await getCommands\(\)/);
 });
 
+test("documents the current bot environment variables", async () => {
+  const docs = await readFile(new URL("../app/docs/page.tsx", import.meta.url), "utf8");
+
+  for (const variable of [
+    "token",
+    "dev_ids",
+    "register_commands",
+    "shard_count",
+    "shards_per_worker",
+    "redis_username",
+    "redis_password",
+    "redis_host",
+    "redis_port",
+    "eleven_labs_api_key",
+    "ocr_api_key",
+    "supabase_url",
+    "supabase_api_key",
+  ]) assert.ok(docs.includes(variable), `Missing environment variable: ${variable}`);
+
+  for (const outdatedVariable of ["tolgchu_twitter_api_key", "azure_api_key", "lastfm_api_key", "spotify_*"]) {
+    assert.ok(!docs.includes(outdatedVariable), `Outdated environment variable is still documented: ${outdatedVariable}`);
+  }
+});
+
 test("keeps dark mode flat and free of colour glow", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 
